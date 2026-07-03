@@ -110,38 +110,22 @@ app/sitemap.ts + robots.ts
 public/images/         ← optimised hotel photos (hero, rooms, gallery)
 ```
 
-## Deploying to Truehost (cPanel Node.js)
+## Deploying (static upload — works on any shared hosting)
 
-The site needs Node.js hosting (it server-renders pages and the admin page
-writes to `data/rooms.json`). On Truehost, choose a plan that includes the
-cPanel **"Setup Node.js App"** feature, then:
+The site is a **static export**: `npm run build` produces plain HTML/CSS/JS
+in the `out/` folder. No Node.js needed on the server.
 
-1. **Get the code onto the server.** In cPanel open **Git™ Version Control →
-   Create**, paste the repo URL
-   `https://github.com/Andysmart-98/nicem-mason.git` and clone it into a
-   folder such as `nicem-mason`. (Alternative: upload a ZIP of the project
-   through File Manager and extract it.)
-2. **Create the app.** cPanel → **Setup Node.js App → Create Application**:
-   - Node.js version: **18 or newer** (pick the highest available)
-   - Application mode: **Production**
-   - Application root: the folder you cloned into (e.g. `nicem-mason`)
-   - Application URL: your domain (e.g. `nice-mason.com`)
-   - Application startup file: **`server.js`**
-3. **Add the admin password.** In the same screen, add an environment
-   variable: name `ADMIN_PASSWORD`, value = your secret password.
-4. **Install.** In Setup Node.js App click **Run NPM Install** and wait for
-   the green tick. No build step is needed on the server — the repository
-   already contains the pre-built `.next` folder (shared hosting usually has
-   too little memory to run `next build`).
-5. **Start it.** Click **Restart**. Visit your domain — the site should be
-   live.
-6. **Enable HTTPS.** cPanel → **SSL/TLS Status** → Run AutoSSL for the domain.
+1. On your computer: `npm run build` (then optionally
+   `node scripts/optimize-images.mjs` after adding new photos, before building).
+2. Zip the **contents** of the `out/` folder.
+3. In cPanel **File Manager**, empty `public_html`, upload the zip there and
+   **Extract** it. Delete the zip afterwards.
+4. First time only: cPanel → **SSL/TLS Status** → Run AutoSSL for HTTPS.
 
-**Updating the site later:** on your computer run `npm run build`, commit and
-push (the `.next` build output is committed on purpose), then in cPanel →
-Git Version Control → **Pull or Deploy → Update from Remote** and **Restart**
-the app in Setup Node.js App. Room-price edits made through `/admin` don't
-need any of this — they save directly on the server.
+**Changing prices:** edit [`data/rooms.json`](data/rooms.json), rebuild
+(step 1) and re-upload (steps 2–3). The `/admin` page and its API need a
+Node.js server, so they're parked in [`server-mode/`](server-mode/README.md)
+with instructions to re-enable them if the site ever moves to Node hosting.
 
 ## SEO
 

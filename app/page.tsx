@@ -1,5 +1,3 @@
-import fs from "node:fs/promises";
-import path from "node:path";
 import Navbar from "@/components/Navbar";
 import HeroSlider from "@/components/HeroSlider";
 import About from "@/components/About";
@@ -10,26 +8,18 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import { BookingProvider } from "@/context/BookingContext";
-import type { RoomsData } from "@/lib/types";
+import roomsData from "@/data/rooms.json";
 
-// Re-read rooms.json on every request so admin edits show up immediately.
-export const dynamic = "force-dynamic";
-
-async function getRooms(): Promise<RoomsData> {
-  const file = await fs.readFile(path.join(process.cwd(), "data", "rooms.json"), "utf-8");
-  return JSON.parse(file) as RoomsData;
-}
-
-export default async function HomePage() {
-  const { rooms } = await getRooms();
-
+// Static site: room data is baked in at build time from data/rooms.json.
+// To change prices, edit that file and rebuild (see README).
+export default function HomePage() {
   return (
     <BookingProvider>
       <Navbar />
       <main>
         <HeroSlider />
         <About />
-        <Rooms rooms={rooms} />
+        <Rooms rooms={roomsData.rooms} />
         <Amenities />
         <Gallery />
         <Contact />
