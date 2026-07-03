@@ -1,5 +1,7 @@
 node_modules
-.next
+# The production build IS committed (Truehost shared hosting can't build);
+# only the local build cache is excluded.
+.next/cache/
 out
 .env*.local
 *.tsbuildinfo

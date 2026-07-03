@@ -129,23 +129,19 @@ cPanel **"Setup Node.js App"** feature, then:
    - Application startup file: **`server.js`**
 3. **Add the admin password.** In the same screen, add an environment
    variable: name `ADMIN_PASSWORD`, value = your secret password.
-4. **Install & build.** Copy the "Enter to the virtual environment" command
-   shown at the top of the app screen, open cPanel → **Terminal**, paste it,
-   then run:
-   ```bash
-   npm install --include=dev
-   npm run build
-   ```
-   (`--include=dev` matters: Production mode otherwise skips the build tools.)
-5. **Start it.** Back in Setup Node.js App, click **Restart**. Visit your
-   domain — the site should be live.
+4. **Install.** In Setup Node.js App click **Run NPM Install** and wait for
+   the green tick. No build step is needed on the server — the repository
+   already contains the pre-built `.next` folder (shared hosting usually has
+   too little memory to run `next build`).
+5. **Start it.** Click **Restart**. Visit your domain — the site should be
+   live.
 6. **Enable HTTPS.** cPanel → **SSL/TLS Status** → Run AutoSSL for the domain.
 
-**Updating the site later:** push changes to GitHub, then in cPanel →
-Git Version Control → **Pull or Deploy → Update from Remote**, re-run
-`npm run build` in the terminal (step 4) and **Restart** the app.
-Room-price edits made through `/admin` don't need any of this — they save
-directly on the server.
+**Updating the site later:** on your computer run `npm run build`, commit and
+push (the `.next` build output is committed on purpose), then in cPanel →
+Git Version Control → **Pull or Deploy → Update from Remote** and **Restart**
+the app in Setup Node.js App. Room-price edits made through `/admin` don't
+need any of this — they save directly on the server.
 
 ## SEO
 
