@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-white text-navy-900 antialiased;
+  }
+
+  ::selection {
+    @apply bg-brown-400 text-white;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+
+  .heading-kicker {
+    @apply text-xs font-semibold uppercase tracking-widest2 text-brown-500;
+  }
+}
+
+/* react-day-picker theming (blue/brown/white) */
+.rdp {
+  --rdp-cell-size: 38px;
+  --rdp-accent-color: #0a2a5c;
+  --rdp-background-color: #eef3fb;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.rdp-day_selected,
+.rdp-day_selected:focus-visible,
+.rdp-day_selected:hover {
+  background-color: #0a2a5c;
+  color: #fff;
+}
+
+.rdp-day_range_middle {
+  background-color: #f1e7dc !important;
+  color: #5c3b24 !important;
+}
+
+.rdp-day_today:not(.rdp-day_selected) {
+  color: #8b5e3c;
+  font-weight: 700;
+}

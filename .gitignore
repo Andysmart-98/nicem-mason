@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# Original photo folder (large; the site uses the optimized copies in public/images)
+/image
+
+.claude/settings.local.json

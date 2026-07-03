@@ -1,0 +1,69 @@
+{
+  "rooms": [
+    {
+      "id": "mason-luxury",
+      "name": "Mason Luxury",
+      "price": 80000,
+      "description": "A refined king room wrapped in warm wood panelling, with a plush upholstered headboard, smart TV, tea station and marble-finished bathroom.",
+      "image": "/images/room-mason-luxury.jpg",
+      "features": [
+        "King bed",
+        "Smart TV",
+        "Tea & coffee station",
+        "Air conditioning"
+      ]
+    },
+    {
+      "id": "vip-suite",
+      "name": "VIP Suite",
+      "price": 150000,
+      "description": "Our flagship suite: a private lounge with designer seating, sculpted feature walls, an expansive bedroom and premium finishes throughout.",
+      "image": "/images/room-vip-suite.jpg",
+      "features": [
+        "Separate lounge",
+        "King bed",
+        "Dining nook",
+        "Premium finishes"
+      ]
+    },
+    {
+      "id": "special-mason-luxury",
+      "name": "Special Mason Luxury",
+      "price": 100000,
+      "description": "An elevated take on the Mason Luxury — extra space, a leather-panelled feature wall, soft ambient lighting and signature Nice-Mason comfort.",
+      "image": "/images/room-special-mason-luxury.jpg",
+      "features": [
+        "Extra-spacious",
+        "King bed",
+        "Feature lighting",
+        "Work desk"
+      ]
+    },
+    {
+      "id": "business-executive",
+      "name": "Business Executive",
+      "price": 65000,
+      "description": "Designed for the working traveller: a calm, elegant room with a dedicated desk, fast Wi-Fi, mini fridge and crisp, hotel-white bedding.",
+      "image": "/images/room-business-executive.jpg",
+      "features": [
+        "Work desk",
+        "Fast Wi-Fi",
+        "Mini fridge",
+        "Queen bed"
+      ]
+    },
+    {
+      "id": "mason-deluxe",
+      "name": "Mason Deluxe",
+      "price": 40000,
+      "description": "Smart, cosy and great value — a beautifully finished room with velvet headboard, quality linen and everything you need for a restful night.",
+      "image": "/images/room-mason-deluxe.jpg",
+      "features": [
+        "Double bed",
+        "Smart TV",
+        "En-suite bathroom",
+        "Air conditioning"
+      ]
+    }
+  ]
+}
